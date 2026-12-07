@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+.cache/
+coverage/
+dist/
+build/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.gh-config/
+*.pem
+*.key
+*.p12
+*.bak
+*.backup

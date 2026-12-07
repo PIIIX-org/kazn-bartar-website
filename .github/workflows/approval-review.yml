@@ -1,0 +1,17 @@
+name: Approval review signal
+on:
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+permissions:
+  pull-requests: read
+jobs:
+  signal:
+    name: Review event (not approval)
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Read the live PR head for the trusted evaluator signal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha'

@@ -1,0 +1,26 @@
+name: Guarded branch cleanup
+on:
+  pull_request_target:
+    types: [closed]
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    if: github.event.pull_request.merged && github.event.pull_request.base.ref == 'dev'
+    permissions:
+      contents: write
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/dev
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: node .github/scripts/cleanup.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

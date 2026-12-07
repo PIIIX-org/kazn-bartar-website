@@ -1,0 +1,13 @@
+{
+  "name": "@kazn-bartar/eslint-config",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "globals": "17.15.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0"
+  }
+}

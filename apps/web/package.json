@@ -1,0 +1,8 @@
+{
+  "name": "@kazn-bartar/web",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@kazn-bartar/eslint-config": "workspace:*"
+  }
+}
